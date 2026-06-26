@@ -1,0 +1,223 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<style>
+  #shopify-section-{{ section.id }}{ --accent: var(--{{ section.settings.accent }}-deep); --card-tint: color-mix(in oklab, var(--{{ section.settings.accent }}) 14%, var(--paper)); --pair-tint: color-mix(in oklab, var(--clay) 13%, var(--paper)); }
+</style>
+
+<section class="pdp-hero" data-accent="{{ section.settings.accent }}" aria-labelledby="pdp-h" data-foliage="pdpHero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="here">{{ product.title }}</span>
+    </nav>
+
+    <div class="pdp-grid">
+      <div class="pdp-figure reveal">
+        <div class="hero-card" data-leafbed>
+          {%- if section.settings.tag != blank -%}<span class="p-tag">{{ section.settings.tag }}</span>{%- endif -%}
+          {%- if product.featured_media != blank -%}
+            <img class="prod-img" src="{{ product.featured_media | image_url: width: 1000 }}" alt="{{ product.featured_media.alt | default: product.title | escape }}" width="1000" height="1250">
+          {%- else -%}
+            <img class="prod-img" src="{{ 'sprig-shampoo.png' | asset_url }}" alt="{{ product.title | escape }}" width="1000" height="1250">
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="pdp-info reveal">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h1 id="pdp-h">{{ product.title }}</h1>
+        {%- if section.settings.kind != blank -%}<div class="kind">{{ section.settings.kind }}</div>{%- endif -%}
+
+        <div class="pdp-price">
+          <span class="amt" data-price>{{ current_variant.price | money }}</span>
+          {%- if section.settings.size != blank -%}<span class="size">{{ section.settings.size }}</span>{%- endif -%}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="desc">{{ product.description }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.bullets != blank -%}
+          <ul class="p-list">
+            {%- assign lines = section.settings.bullets | newline_to_br | split: '<br />' -%}
+            {%- for line in lines -%}
+              {%- assign t = line | strip -%}
+              {%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- form 'product', product, id: 'product-form', novalidate: 'novalidate' -%}
+          {%- if product.has_only_default_variant -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {%- else -%}
+            <div class="variant-select">
+              <label for="variant-id">{{ product.options_with_values | map: 'name' | join: ' / ' }}</label>
+              <select id="variant-id" name="id" data-variant-select>
+                {%- for variant in product.variants -%}
+                  <option value="{{ variant.id }}"
+                          data-price="{{ variant.price | money }}"
+                          {% if variant == current_variant %}selected{% endif %}
+                          {% unless variant.available %}disabled{% endunless %}>
+                    {{ variant.title }}{% unless variant.available %} — sold out{% endunless %} · {{ variant.price | money }}
+                  </option>
+                {%- endfor -%}
+              </select>
+            </div>
+          {%- endif -%}
+
+          <div class="pdp-buy">
+            <button class="btn" type="submit" name="add" {% unless current_variant.available %}disabled{% endunless %}>
+              <span class="bag-label">
+                {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }} — {{ current_variant.price | money }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+              </span>
+            </button>
+            {%- if section.settings.secondary_label != blank -%}
+              <a class="btn btn--ghost" href="{{ section.settings.secondary_link | default: '#join' }}">{{ section.settings.secondary_label }}</a>
+            {%- endif -%}
+          </div>
+        {%- endform -%}
+
+        <div class="pdp-badges" aria-label="Certifications">
+          <span class="badge" style="--i:url({{ 'badge-vegan.png' | asset_url }})" title="100% Vegan"></span>
+          <span class="badge" style="--i:url({{ 'badge-made-au.png' | asset_url }})" title="Made in Australia"></span>
+          <span class="badge" style="--i:url({{ 'badge-cruelty.png' | asset_url }})" title="Cruelty Free"></span>
+          <span class="badge" style="--i:url({{ 'badge-organic.png' | asset_url }})" title="Organic Ingredients"></span>
+          <span class="badge" style="--i:url({{ 'badge-sulphate.png' | asset_url }})" title="Sulphate & Paraben Free"></span>
+          <span class="pdp-badges-l">Our promises</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- assign detail_blocks = section.blocks | where: 'type', 'detail' -%}
+{%- assign list_blocks = section.blocks | where: 'type', 'detail_list' -%}
+{%- if detail_blocks.size > 0 or list_blocks.size > 0 -%}
+  <section class="pdp-detail" aria-label="Product details" data-foliage="pdpBand">
+    <div class="wrap">
+      <div class="pdp-cols reveal">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'detail' -%}
+            <div class="pdp-block" {{ block.shopify_attributes }}>
+              <div class="lbl">{{ block.settings.label }}</div>
+              <h3>{{ block.settings.heading }}</h3>
+              <p>{{ block.settings.body }}</p>
+            </div>
+          {%- elsif block.type == 'detail_list' -%}
+            <div class="pdp-block" {{ block.shopify_attributes }}>
+              <div class="lbl">{{ block.settings.label }}</div>
+              <ul class="ing">
+                {%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign t = line | strip -%}
+                  {%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- assign pair = section.settings.pairs_with -%}
+{%- if pair != blank -%}
+  <section class="pairs" aria-labelledby="pairs-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Complete the ritual</span>
+        <h2 id="pairs-h">Pairs with</h2>
+      </div>
+      <a class="pair-card reveal" href="{{ pair.url }}">
+        <div class="pair-media">
+          {%- if pair.featured_image != blank -%}
+            <img class="prod-img" src="{{ pair.featured_image | image_url: width: 400 }}" alt="{{ pair.title | escape }}" width="400" height="400">
+          {%- endif -%}
+        </div>
+        <div class="pair-info">
+          <h3>{{ pair.title }}</h3>
+          {%- if section.settings.pairs_kind != blank -%}<div class="kind">{{ section.settings.pairs_kind }}</div>{%- endif -%}
+          <p>{{ section.settings.pairs_text | default: pair.description | strip_html | truncatewords: 30 }}</p>
+        </div>
+        <span class="pair-go">View product →</span>
+      </a>
+    </div>
+  </section>
+{%- endif -%}
+
+<script>
+  /* Live price + button label on variant change */
+  (function () {
+    var form = document.getElementById('product-form');
+    if (!form) return;
+    var select = form.querySelector('[data-variant-select]');
+    if (!select) return;
+    var priceEl = document.querySelector('[data-price]');
+    var label = form.querySelector('.bag-label');
+    select.addEventListener('change', function () {
+      var opt = select.options[select.selectedIndex];
+      var price = opt.getAttribute('data-price');
+      if (priceEl && price) priceEl.textContent = price;
+      if (label && price) label.textContent = '{{ 'products.product.add_to_cart' | t }} — ' + price;
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select", "id": "accent", "label": "Accent colour",
+      "options": [ { "value": "mint", "label": "Mint" }, { "value": "clay", "label": "Clay" } ],
+      "default": "mint"
+    },
+    { "type": "text", "id": "tag", "label": "Corner tag", "default": "Cleanse" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Peppermint · Clarifying wash" },
+    { "type": "text", "id": "kind", "label": "Kind / subtitle", "default": "Invigorating clarifying cleanse" },
+    { "type": "text", "id": "size", "label": "Size text", "default": "250 ml ℮ 8.45 fl.oz." },
+    { "type": "textarea", "id": "bullets", "label": "Highlight bullets (one per line)", "default": "Clarifies everyday buildup without stripping hair dry\nCooling peppermint for scalp comfort and a wide-awake finish\nGentle enough for regular use, on colour-treated hair too\nVegan, organic ingredients · sulphate & paraben free" },
+    { "type": "header", "content": "Secondary button" },
+    { "type": "text", "id": "secondary_label", "label": "Label", "default": "Subscribe for restocks" },
+    { "type": "url", "id": "secondary_link", "label": "Link" },
+    { "type": "header", "content": "Pairs with" },
+    { "type": "product", "id": "pairs_with", "label": "Complementary product" },
+    { "type": "text", "id": "pairs_kind", "label": "Pairs subtitle", "default": "Definition & frizz control" },
+    { "type": "textarea", "id": "pairs_text", "label": "Pairs description (optional)" }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Detail column (text)",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "What it does" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "A weekly reset for the scalp" },
+        { "type": "textarea", "id": "body", "label": "Body", "default": "Sits somewhere between an everyday shampoo and a deep clarifier. Use it when hair feels weighed down, the scalp feels tight, or your styling products have started to build up." }
+      ]
+    },
+    {
+      "type": "detail_list",
+      "name": "Detail column (list)",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Key ingredients" },
+        { "type": "textarea", "id": "items", "label": "Items (one per line)", "default": "Peppermint (Mentha piperita) for cooling clarity\nOrganic botanical extracts\nGentle plant-derived cleansers\nNo sulphates, parabens, or added dyes" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product",
+      "blocks": [
+        { "type": "detail" },
+        { "type": "detail" },
+        { "type": "detail_list" }
+      ]
+    }
+  ]
+}
+{% endschema %}

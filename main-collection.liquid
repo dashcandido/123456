@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <title>{{ shop.name }}</title>
+  {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  {{ 'sprig.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body class="template-password">
+  <main id="MainContent" class="password-main">
+    <div class="wrap" style="min-height:80vh;display:grid;place-items:center;text-align:center;">
+      <div style="max-width:48ch;">
+        {%- if shop.brand.logo -%}
+          <img src="{{ shop.brand.logo | image_url: width: 200 }}" alt="{{ shop.name }}" style="height:48px;width:auto;margin:0 auto 1.5rem;">
+        {%- else -%}
+          <h1 class="brand" style="font-size:2.4rem;">{{ shop.name }}</h1>
+        {%- endif -%}
+        <p class="lede" style="color:var(--ink-soft);margin-top:1rem;">{{ shop.password_message | default: 'Opening soon. Drop your email to know when the next batch lands.' }}</p>
+        {%- form 'storefront_password' -%}
+          {%- if form.errors -%}
+            <p style="color:var(--clay);margin-top:1rem;">{{ form.errors.translated_fields.password | capitalize }} {{ form.errors.messages.password }}</p>
+          {%- endif -%}
+          <div class="signup" style="justify-content:center;margin-top:1.6rem;">
+            <input type="password" name="password" placeholder="Password" style="border-color:var(--line);color:var(--ink);">
+            <button class="btn" type="submit">Enter</button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

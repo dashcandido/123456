@@ -1,0 +1,16 @@
+<section class="page-section" data-foliage="features">
+  <div class="wrap" style="padding-block:clamp(3rem,7vw,6rem);">
+    <div class="sec-head reveal"><span class="eyebrow">Journal</span><h1 style="font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);margin-top:1rem;">{{ blog.title }}</h1></div>
+    <div class="coll-grid">
+      {%- for article in blog.articles -%}
+        <a class="card reveal" href="{{ article.url }}">
+          <div class="card-media">{%- if article.image != blank -%}<img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.title | escape }}" loading="lazy">{%- endif -%}</div>
+          <div class="card-title">{{ article.title }}</div>
+          <div class="card-price">{{ article.published_at | date: '%b %d, %Y' }}</div>
+        </a>
+      {%- else -%}
+        <p class="placeholder-note">No posts yet.</p>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>

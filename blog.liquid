@@ -1,0 +1,47 @@
+<section class="cta" id="join" aria-labelledby="join-h" data-foliage="cta">
+  <div class="wrap">
+    <div class="cta-inner reveal">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" style="color: color-mix(in oklab, var(--paper) 75%, var(--ink));">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 id="join-h">{{ section.settings.heading }}</h2>
+        {%- if section.settings.body != blank -%}<p>{{ section.settings.body }}</p>{%- endif -%}
+      </div>
+      <div>
+        {%- form 'customer', id: 'sprig-newsletter', class: 'signup-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="hidden" name="contact[context]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="signup-msg" role="status" style="color:var(--mint);">{{ 'general.newsletter_form.success' | t }}</p>
+          {%- else -%}
+            <div class="signup">
+              <label for="newsletter-email" class="visually-hidden">Email address</label>
+              <input id="newsletter-email" name="contact[email]" type="email" inputmode="email" autocomplete="email"
+                     placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}" required>
+              <button class="btn" type="submit">{{ 'general.newsletter_form.button_label' | t }} <span class="arr" aria-hidden="true">→</span></button>
+            </div>
+            {%- if form.errors -%}
+              <p class="signup-msg" role="status" style="color:var(--clay);">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+        {%- if section.settings.note != blank -%}<p class="signup-note">{{ section.settings.note }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Join the garden" },
+    { "type": "html", "id": "heading", "label": "Heading (supports <br> and <em>)", "default": "Get first dibs on<br>the <em>next batch.</em>" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Small runs sell through. Drop your email for restock notices, a founding-customer discount, and the occasional honest note on what we're making — never spam." },
+    { "type": "text", "id": "note", "label": "Fine print", "default": "No spam · unsubscribe anytime · we never sell your details" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

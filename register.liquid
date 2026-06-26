@@ -1,0 +1,33 @@
+<section class="simple-hero" data-foliage="features">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">{{ 'general.search.search' | t }}</span>
+    <h1>Search</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.search' | t }}">
+      <button class="btn" type="submit">{{ 'general.search.search' | t }}</button>
+    </form>
+  </div>
+</section>
+
+{%- if search.performed -%}
+  <div class="wrap" style="padding-bottom:clamp(3rem,7vw,5rem);">
+    <p class="signup-note" style="color:var(--ink-soft);text-align:center;">{{ search.results_count }} result(s) for "{{ search.terms | escape }}"</p>
+    <div class="search-grid">
+      {%- for item in search.results -%}
+        <a class="card reveal" href="{{ item.url }}">
+          <div class="card-media">
+            {%- if item.featured_image != blank -%}
+              <img src="{{ item.featured_image | image_url: width: 600 }}" alt="{{ item.title | escape }}" loading="lazy" width="600" height="600">
+            {%- elsif item.image != blank -%}
+              <img src="{{ item.image | image_url: width: 600 }}" alt="{{ item.title | escape }}" loading="lazy" width="600" height="600">
+            {%- endif -%}
+          </div>
+          <div class="card-title">{{ item.title }}</div>
+          {%- if item.object_type == 'product' -%}<div class="card-price">{{ item.price | money }}</div>{%- endif -%}
+        </a>
+      {%- else -%}
+        <p class="placeholder-note">No results. Try another search.</p>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}

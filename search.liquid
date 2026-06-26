@@ -1,0 +1,16 @@
+<script>
+  /* Generic foliage boot — replaces the per-page inline scripts from the static site.
+     Sections opt in with data attributes:
+       [data-leafbed]                         -> lush leaf bed behind a product image
+       [data-foliage="features|shop|cta|pdpHero|pdpBand"] -> soft background depth */
+  (function () {
+    var S = window.Sprig;
+    if (!S) return;
+    document.querySelectorAll('[data-leafbed]').forEach(function (el) { S.addLeafBed(el); });
+    document.querySelectorAll('[data-foliage]').forEach(function (el) {
+      var preset = S.presets[el.getAttribute('data-foliage')];
+      if (preset) S.addSecFoliage(el, preset);
+    });
+    S.refresh();
+  })();
+</script>

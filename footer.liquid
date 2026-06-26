@@ -1,0 +1,44 @@
+<section class="collection-section" data-foliage="shop">
+  <div class="wrap coll-head">
+    <div class="sec-head reveal">
+      <span class="eyebrow">{{ section.settings.eyebrow | default: 'The collection' }}</span>
+      <h2>{{ collection.title | default: 'Products' }}</h2>
+      {%- if collection.description != blank -%}<p>{{ collection.description | strip_html | truncatewords: 40 }}</p>{%- endif -%}
+    </div>
+  </div>
+  <div class="wrap">
+    {%- paginate collection.products by section.settings.per_page -%}
+    <div class="coll-grid">
+      {%- for product in collection.products -%}
+        <a class="card reveal" href="{{ product.url }}">
+          <div class="card-media">
+            {%- if product.featured_image != blank -%}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy" width="600" height="600">
+            {%- endif -%}
+          </div>
+          <div class="card-title">{{ product.title }}</div>
+          <div class="card-price">{{ product.price | money }}</div>
+        </a>
+      {%- else -%}
+        <p class="placeholder-note">No products in this collection yet.</p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="Pagination" style="display:flex;gap:1rem;justify-content:center;padding-bottom:3rem;">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">← Prev</a>{%- endif -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">Next →</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The collection" },
+    { "type": "range", "id": "per_page", "min": 4, "max": 24, "step": 4, "label": "Products per page", "default": 12 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,132 @@
+<section id="shop" aria-labelledby="shop-h" data-foliage="shop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 id="shop-h">{{ section.settings.heading }}</h2>
+      {%- if section.settings.body != blank -%}<p>{{ section.settings.body }}</p>{%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign product = block.settings.product -%}
+      {%- assign accent = block.settings.accent -%}
+      {%- assign flipclass = forloop.index0 | modulo: 2 -%}
+      <article class="product reveal{% if flipclass == 1 %} flip{% endif %}" data-accent="{{ accent }}" {{ block.shopify_attributes }}>
+        <div class="p-media" data-leafbed>
+          {%- if block.settings.tag != blank -%}<span class="p-tag">{{ block.settings.tag }}</span>{%- endif -%}
+          {%- if product != blank and product.featured_image != blank -%}
+            <img class="prod-img{% if block.settings.cutout %} prod-cut{% endif %}" src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="900" height="900">
+          {%- elsif block.settings.fallback_image != blank -%}
+            <img class="prod-img{% if block.settings.cutout %} prod-cut{% endif %}" src="{{ block.settings.fallback_image | asset_url }}" alt="{{ block.settings.heading | escape }}" width="900" height="900">
+          {%- endif -%}
+        </div>
+
+        <div class="p-info">
+          {%- if block.settings.num != blank -%}<div class="num">{{ block.settings.num }}</div>{%- endif -%}
+          <h3>
+            {%- if product != blank -%}
+              <a href="{{ product.url }}">{{ block.settings.title_override | default: product.title }}</a>
+            {%- else -%}
+              {{ block.settings.title_override | default: 'Product title' }}
+            {%- endif -%}
+          </h3>
+          {%- if block.settings.kind != blank -%}<div class="kind">{{ block.settings.kind }}</div>{%- endif -%}
+
+          {%- if block.settings.description != blank -%}
+            <p class="desc">{{ block.settings.description }}</p>
+          {%- elsif product != blank and product.description != blank -%}
+            <p class="desc">{{ product.description | strip_html | truncatewords: 60 }}</p>
+          {%- endif -%}
+
+          {%- if block.settings.bullets != blank -%}
+            <ul class="p-list">
+              {%- assign lines = block.settings.bullets | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign t = line | strip -%}
+                {%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <div class="p-meta">
+            {%- if block.settings.size != blank -%}<span class="p-size">{{ block.settings.size }}</span>{%- endif -%}
+            <div class="p-badges" aria-hidden="true">
+              <span class="badge" style="--i:url({{ 'badge-vegan.png' | asset_url }})"></span>
+              <span class="badge" style="--i:url({{ 'badge-made-au.png' | asset_url }})"></span>
+              <span class="badge" style="--i:url({{ 'badge-cruelty.png' | asset_url }})"></span>
+              <span class="badge" style="--i:url({{ 'badge-organic.png' | asset_url }})"></span>
+              <span class="badge" style="--i:url({{ 'badge-sulphate.png' | asset_url }})"></span>
+            </div>
+          </div>
+
+          <div class="p-foot">
+            {%- if product != blank -%}
+              <span class="p-price">{{ product.price | money }}</span>
+              <a class="btn" href="{{ product.url }}">View product <span class="arr" aria-hidden="true">→</span></a>
+            {%- else -%}
+              <span class="p-price">{{ block.settings.price_text }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+    {%- endfor -%}
+
+    {%- if section.blocks.size == 0 -%}
+      <p class="placeholder-note">Add product blocks in the theme editor and pick a Shopify product for each to populate this section.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Two formulas. One simple ritual." },
+    { "type": "textarea", "id": "body", "label": "Intro", "default": "Cleanse with the cool stuff, define with the soft stuff. Start with whichever your hair is asking for today." }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        {
+          "type": "select", "id": "accent", "label": "Accent colour",
+          "options": [ { "value": "mint", "label": "Mint" }, { "value": "clay", "label": "Clay" } ],
+          "default": "mint"
+        },
+        { "type": "checkbox", "id": "cutout", "label": "Image is a transparent cutout", "default": true },
+        { "type": "text", "id": "tag", "label": "Corner tag", "default": "Cleanse" },
+        { "type": "text", "id": "num", "label": "Step label", "default": "01 / Wash" },
+        { "type": "text", "id": "title_override", "label": "Title override (optional)" },
+        { "type": "text", "id": "kind", "label": "Kind / subtitle", "default": "Invigorating clarifying cleanse" },
+        { "type": "textarea", "id": "description", "label": "Description (falls back to product description)" },
+        { "type": "textarea", "id": "bullets", "label": "Bullet points (one per line)", "default": "Clarifies buildup without stripping hair dry\nCooling peppermint for scalp comfort and a wide-awake finish\nVegan, organic ingredients · sulphate & paraben free" },
+        { "type": "text", "id": "size", "label": "Size text", "default": "250 ml ℮ 8.45 fl.oz." },
+        {
+          "type": "select", "id": "fallback_image", "label": "Fallback image (if no product)",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "sprig-bottle-cut.png", "label": "Bottle cutout" },
+            { "value": "sprig-curl-cream.png", "label": "Curl cream" },
+            { "value": "sprig-shampoo.png", "label": "Shampoo" }
+          ],
+          "default": "sprig-bottle-cut.png"
+        },
+        { "type": "text", "id": "price_text", "label": "Price text (if no product)", "default": "$22" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Featured products",
+      "blocks": [
+        { "type": "product", "settings": { "accent": "mint", "tag": "Cleanse", "num": "01 / Wash", "title_override": "Peppermint Reset Shampoo", "kind": "Invigorating clarifying cleanse", "fallback_image": "sprig-bottle-cut.png", "price_text": "$22" } },
+        { "type": "product", "settings": { "accent": "clay", "tag": "Define", "num": "02 / Style", "title_override": "Leave-In Curl Cream", "kind": "Nourishing definition & frizz control", "description": "A soft, weightless cream you smooth into damp hair and leave to do its thing. Packed with amino acids, it nourishes and slips through tangles, calms flyaways and frizz, and coaxes your natural curl into a defined, silky shape — no cast, no crunch.", "bullets": "Amino acids for enhanced curl definition and moisture\nSoftens, smooths, and helps tame frizz all day\nVegan, organic ingredients · sulphate & paraben free", "fallback_image": "sprig-curl-cream.png", "cutout": false, "price_text": "$24" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+<section class="simple-hero">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">Gift card</span>
+    <h1>{{ shop.name }}</h1>
+    <p class="lede" style="color:var(--ink-soft);margin-top:1rem;">Your gift card is worth {{ gift_card.balance | money }}.</p>
+    {%- if gift_card.qr_identifier -%}{{ gift_card | payment_button }}{%- endif -%}
+    <p style="margin-top:1.5rem;font-family:var(--font-mono);letter-spacing:.1em;">{{ gift_card.code | format_code }}</p>
+    <p style="margin-top:1.5rem;"><a class="btn" href="{{ shop.url }}">Visit store <span class="arr">&rarr;</span></a></p>
+  </div>
+</section>

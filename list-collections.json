@@ -1,0 +1,8 @@
+<section class="simple-hero" data-foliage="cta" style="--accent:var(--mint-deep);">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">404</span>
+    <h1>{{ 'general.404.title' | t }}</h1>
+    <p class="lede" style="color:var(--ink-soft);margin-top:1rem;">{{ 'general.404.subtext' | t }}</p>
+    <p style="margin-top:1.8rem;"><a class="btn" href="{{ routes.root_url }}">{{ 'general.404.link' | t }} <span class="arr" aria-hidden="true">→</span></a></p>
+  </div>
+</section>

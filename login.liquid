@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "number": "AUS", "label": "Made in Australia" } },
+        "s2": { "type": "stat", "settings": { "number": "100%", "label": "Vegan & cruelty-free" } },
+        "s3": { "type": "stat", "settings": { "number": "0", "label": "Sulphates or parabens" } }
+      },
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "certifications": {
+      "type": "certifications",
+      "blocks": {
+        "c1": { "type": "cert", "settings": { "preset_badge": "badge-vegan.png", "label": "100%<br>Vegan" } },
+        "c2": { "type": "cert", "settings": { "preset_badge": "badge-made-au.png", "label": "Made in<br>Australia" } },
+        "c3": { "type": "cert", "settings": { "preset_badge": "badge-cruelty.png", "label": "Cruelty<br>Free" } },
+        "c4": { "type": "cert", "settings": { "preset_badge": "badge-organic.png", "label": "Organic<br>Ingredients" } },
+        "c5": { "type": "cert", "settings": { "preset_badge": "badge-sulphate.png", "label": "Sulphate &amp;<br>Paraben Free" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5"]
+    },
+    "features": {
+      "type": "features",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "index": "01", "title": "Clean, organic ingredients", "body": "Plant-forward formulas built on organic botanicals and real peppermint — vegan, and free of sulphates, parabens, and dyes for show." } },
+        "f2": { "type": "feature", "settings": { "index": "02", "title": "Made small in Australia", "body": "Produced and branded in Australia in limited runs, so what reaches you is fresh — never warehoused for years." } },
+        "f3": { "type": "feature", "settings": { "index": "03", "title": "Scalp comfort first", "body": "Cooling peppermint helps lift everyday buildup and soothe the tight, itchy feeling of a scalp that needs a reset." } },
+        "f4": { "type": "feature", "settings": { "index": "04", "title": "Curl-friendly", "body": "Our leave-in is built to define and soften natural texture — taming frizz without crunch, weight, or stickiness." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"]
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "blocks": {
+        "p1": { "type": "product", "settings": { "accent": "mint", "tag": "Cleanse", "num": "01 / Wash", "title_override": "Peppermint Reset Shampoo", "kind": "Invigorating clarifying cleanse", "description": "A bright, tingly wash that does the unglamorous work well. Pure peppermint cools the scalp and helps loosen the oil, product, and grit that dull your hair between washes — so roots feel lighter and a tight, itchy scalp gets a little relief. Gentle enough for everyday, with no sulphates or parabens.", "bullets": "Clarifies buildup without stripping hair dry\nCooling peppermint for scalp comfort and a wide-awake finish\nVegan, organic ingredients · sulphate & paraben free", "fallback_image": "sprig-bottle-cut.png", "cutout": true, "price_text": "$22" } },
+        "p2": { "type": "product", "settings": { "accent": "clay", "tag": "Define", "num": "02 / Style", "title_override": "Leave-In Curl Cream", "kind": "Nourishing definition & frizz control", "description": "A soft, weightless cream you smooth into damp hair and leave to do its thing. Packed with amino acids, it nourishes and slips through tangles, calms flyaways and frizz, and coaxes your natural curl into a defined, silky shape — no cast, no crunch.", "bullets": "Amino acids for enhanced curl definition and moisture\nSoftens, smooths, and helps tame frizz all day\nVegan, organic ingredients · sulphate & paraben free", "fallback_image": "sprig-curl-cream.png", "cutout": false, "price_text": "$24" } }
+      },
+      "block_order": ["p1", "p2"]
+    },
+    "newsletter": {
+      "type": "newsletter"
+    }
+  },
+  "order": ["hero", "certifications", "features", "featured_products", "newsletter"]
+}

@@ -1,0 +1,10 @@
+<section class="page-section" data-foliage="features">
+  <div class="wrap" style="padding-block:clamp(3rem,7vw,6rem);max-width:760px;">
+    <div class="sec-head reveal">
+      <span class="eyebrow">{{ article.published_at | date: '%B %d, %Y' }}</span>
+      <h1 style="font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);margin-top:1rem;">{{ article.title }}</h1>
+    </div>
+    {%- if article.image != blank -%}<img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.title | escape }}" style="border-radius:20px;margin-bottom:2rem;">{%- endif -%}
+    <div class="rte reveal" style="color:var(--ink-soft);font-size:1.08rem;line-height:1.7;">{{ article.content }}</div>
+  </div>
+</section>

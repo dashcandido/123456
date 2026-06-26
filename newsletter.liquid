@@ -1,0 +1,27 @@
+<section class="collection-section">
+  <div class="wrap coll-head">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Browse</span>
+      <h2>{{ page_title | default: 'Collections' }}</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="coll-grid">
+      {%- for collection in collections -%}
+        <a class="card reveal" href="{{ collection.url }}">
+          <div class="card-media">
+            {%- if collection.featured_image != blank -%}
+              <img src="{{ collection.featured_image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy" width="600" height="600">
+            {%- endif -%}
+          </div>
+          <div class="card-title">{{ collection.title }}</div>
+          <div class="card-price">{{ collection.products_count }} products</div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "List collections", "settings": [] }
+{% endschema %}

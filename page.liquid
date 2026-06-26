@@ -1,0 +1,60 @@
+<section class="certs" aria-label="{{ section.settings.aria_label | default: 'Our promises' }}">
+  <div class="wrap certs-row reveal">
+    {%- for block in section.blocks -%}
+      <div class="cert" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          <span class="badge" style="--i:url({{ block.settings.image | image_url: width: 120 }})" aria-hidden="true"></span>
+        {%- elsif block.settings.preset_badge != blank -%}
+          <span class="badge" style="--i:url({{ block.settings.preset_badge | asset_url }})" aria-hidden="true"></span>
+        {%- endif -%}
+        <span class="cert-l">{{ block.settings.label }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Certifications",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "aria_label", "label": "Accessible label", "default": "Our promises" }
+  ],
+  "blocks": [
+    {
+      "type": "cert",
+      "name": "Certification",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Badge image (overrides preset)" },
+        {
+          "type": "select",
+          "id": "preset_badge",
+          "label": "Preset badge",
+          "options": [
+            { "value": "badge-vegan.png", "label": "Vegan" },
+            { "value": "badge-made-au.png", "label": "Made in Australia" },
+            { "value": "badge-cruelty.png", "label": "Cruelty Free" },
+            { "value": "badge-organic.png", "label": "Organic" },
+            { "value": "badge-sulphate.png", "label": "Sulphate & Paraben Free" }
+          ],
+          "default": "badge-vegan.png"
+        },
+        { "type": "html", "id": "label", "label": "Label", "default": "100%<br>Vegan" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Certifications",
+      "blocks": [
+        { "type": "cert", "settings": { "preset_badge": "badge-vegan.png", "label": "100%<br>Vegan" } },
+        { "type": "cert", "settings": { "preset_badge": "badge-made-au.png", "label": "Made in<br>Australia" } },
+        { "type": "cert", "settings": { "preset_badge": "badge-cruelty.png", "label": "Cruelty<br>Free" } },
+        { "type": "cert", "settings": { "preset_badge": "badge-organic.png", "label": "Organic<br>Ingredients" } },
+        { "type": "cert", "settings": { "preset_badge": "badge-sulphate.png", "label": "Sulphate &amp;<br>Paraben Free" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
